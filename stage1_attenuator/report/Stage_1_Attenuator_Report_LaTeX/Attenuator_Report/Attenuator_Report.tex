@@ -1,0 +1,900 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.3cm,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[final]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,breaklines=true,
+  frame=leftline,framerule=2pt,rulecolor=\color{laser},backgroundcolor=\color{laserlight!50},
+  xleftmargin=6pt,framexleftmargin=6pt,aboveskip=1pt,belowskip=2pt,showstringspaces=false,
+  commentstyle=\color{muted}\itshape,language=Python,keywordstyle=\color{laserdark}\bfseries}
+\usepackage[siunitx,american]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% ---------- colours ----------
+\definecolor{laser}{HTML}{0F8A3C}
+\definecolor{laserdark}{HTML}{0B5E2A}
+\definecolor{laserlight}{HTML}{EAF5EC}
+\definecolor{ink}{HTML}{1F2A2E}
+\definecolor{muted}{HTML}{5C6B66}
+\definecolor{lvlone}{HTML}{0F8A3C}
+\definecolor{thcol}{HTML}{2F66B3}
+\definecolor{thbg}{HTML}{EAF0FA}
+\definecolor{excol}{HTML}{C8640A}
+\definecolor{exbg}{HTML}{FDF0E3}
+\definecolor{lvltwo}{HTML}{E07B12}
+\definecolor{lvlthree}{HTML}{2F66B3}
+
+\hypersetup{colorlinks=true,linkcolor=laserdark,urlcolor=laserdark,citecolor=laserdark,
+  pdftitle={Measuring the Photon Statistics of Laser Light with a Silicon Photomultiplier: Stage 1},pdfauthor={Pranavishvar Hariprakash}}
+\sisetup{separate-uncertainty=true,range-phrase={\text{ to }},range-units=single,per-mode=symbol}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+% ---------- headings ----------
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}
+  {\colorbox{laser}{\makebox[1.6em]{\color{white}\thesection}}}{0.7em}{}[{\color{laser}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\needspace{3\baselineskip}\sffamily\large\bfseries\color{laserdark}}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{ink}}{}{}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{0.8ex}
+\titlespacing*{\paragraph}{0pt}{1.0ex}{0.8em}
+
+% ---------- captions ----------
+\captionsetup{font=small,labelfont={sf,bf,color=laserdark},labelsep=period,margin=0.5cm}
+\captionsetup[sub]{font=footnotesize,labelfont={sf,bf,color=laserdark}}
+
+% ---------- lists ----------
+\setlist{itemsep=0.25em,topsep=0.3em}
+\setlist[itemize]{label={\color{laser}\small$\blacktriangleright$}}
+
+% ---------- header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Photon statistics of laser light with a SiPM}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Stage 1 report}
+\fancyfoot[L]{}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrule}{{\color{laser}\hrule height 0.6pt}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrule}{}%
+  \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\,/\,\pageref*{LastPage}}}
+
+% ---------- boxes ----------
+\newtcolorbox{resultbox}[1][]{enhanced,colback=laserlight,colframe=laser,boxrule=0.8pt,
+  sharp corners,left=8pt,right=8pt,top=2pt,bottom=2pt,before skip=5pt,after skip=5pt,halign=center,width=0.5\linewidth,center,
+  fontupper=\normalsize,#1}
+\newtcolorbox{thbox}[1][]{enhanced,colback=thbg,colframe=thcol,boxrule=0.8pt,
+  sharp corners,left=8pt,right=8pt,top=2pt,bottom=2pt,before skip=5pt,after skip=5pt,halign=center,width=0.55\linewidth,center,
+  borderline west={3pt}{0pt}{thcol},
+  fontupper=\normalsize,
+  before upper={\makebox[0pt][l]{\hspace*{-0.5em}\raisebox{0.1ex}{\sffamily\scriptsize\bfseries\color{thcol}THEORETICAL}}\hfill},#1}
+\newtcolorbox{expbox}[1][]{enhanced,colback=exbg,colframe=excol,boxrule=0.8pt,
+  sharp corners,left=8pt,right=8pt,top=2pt,bottom=2pt,before skip=5pt,after skip=5pt,halign=center,width=0.55\linewidth,center,
+  borderline west={3pt}{0pt}{excol},
+  fontupper=\normalsize,
+  before upper={\makebox[0pt][l]{\hspace*{-0.5em}\raisebox{0.1ex}{\sffamily\scriptsize\bfseries\color{excol}EXPERIMENTAL}}\hfill},#1}
+\newtcbox{\thval}{on line,colback=thbg,colframe=thcol,boxrule=0.8pt,sharp corners,left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcbox{\expval}{on line,colback=exbg,colframe=excol,boxrule=0.8pt,sharp corners,left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcolorbox{abstractbox}{enhanced,colback=laserlight,colframe=laserlight,
+  borderline west={3pt}{0pt}{laser},sharp corners,left=12pt,right=10pt,top=8pt,bottom=8pt}
+\newtcolorbox{keybox}{enhanced,colback=white,colframe=laser,boxrule=0.8pt,sharp corners,
+  title={\sffamily\bfseries Key results},coltitle=white,colbacktitle=laser,
+  fonttitle=\sffamily\bfseries,left=8pt,right=8pt,top=6pt,bottom=6pt}
+
+
+\newtcolorbox{infobox}[1]{enhanced,colback=white,colframe=laser,boxrule=0.8pt,sharp corners,
+  title={#1},coltitle=white,colbacktitle=laser,fonttitle=\sffamily\bfseries\small,
+  left=8pt,right=8pt,top=4pt,bottom=4pt}
+\newtcolorbox{inshort}{enhanced,colback=laserlight!60,colframe=laserlight!60,sharp corners,
+  borderline west={2.5pt}{0pt}{laser},left=10pt,right=8pt,top=4pt,bottom=4pt,
+  fontupper=\small\itshape,before upper={{\sffamily\bfseries\upshape\color{laserdark}In short.\ }}}
+\begin{document}
+\thispagestyle{first}
+
+% ---------- title block ----------
+\noindent\begin{tikzpicture}[remember picture,overlay]
+  \fill[laser] (current page.north west) rectangle ([yshift=-0.9cm]current page.north east);
+  \node[anchor=west,text=white,font=\sffamily\small\bfseries] at ([xshift=2.3cm,yshift=-0.45cm]current page.north west)
+     {PHOTON-COUNTING STATISTICS PROJECT};
+  \node[anchor=east,text=white,font=\sffamily\small\bfseries] at ([xshift=-2.3cm,yshift=-0.45cm]current page.north east)
+     {$\lambda = \SI{532}{nm}$};
+\end{tikzpicture}%
+\par\vspace*{-0.9cm}
+{\sffamily\bfseries\footnotesize\color{laser}S\,T\,A\,G\,E\;\;1\;\;R\,E\,P\,O\,R\,T\par}
+\vspace{0.5em}
+\begin{flushleft}
+{\sffamily\bfseries\color{ink}\fontsize{25}{30}\selectfont
+Measuring the Photon Statistics\\
+of Laser Light with a\\
+\textcolor{laser}{Silicon Photomultiplier}\par}
+\vspace{0.55em}
+{\sffamily\color{muted}\fontsize{13}{17}\selectfont
+Stage 1: building and characterising a $10^{12}$ optical attenuator\par}
+\end{flushleft}
+\vspace{0.2em}
+% ---- photon-flux strip ----
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+  \pgfmathsetseed{7}
+  % laser
+  \fill[ink] (0,0.2) rectangle (1.3,0.6);
+  \node[font=\sffamily\scriptsize,color=muted,anchor=north] at (0.65,0.1) {laser};
+  % dense photons
+  \foreach \i in {1,...,170} {\fill[laser,opacity=0.85] ({1.45+5.0*rnd},{0.4+0.34*(rnd-0.5)*2}) circle (0.035);}
+  \node[font=\sffamily\scriptsize,color=muted,anchor=north] at (3.95,0.1) {$\num{2.7e17}$ photons/s};
+  % attenuator
+  \fill[ink] (6.65,-0.05) rectangle (8.45,0.85);
+  \node[font=\sffamily\bfseries\scriptsize,text=white,align=center] at (7.55,0.4) {attenuator\\OD $\approx$ 12};
+  % sparse photons
+  \foreach \x in {9.2,10.6,11.5,13.4} {\fill[laser] (\x,0.4) circle (0.05);}
+  \node[font=\sffamily\scriptsize,color=muted,anchor=north] at (11.35,0.1) {$\sim\!10^{5}$ photons/s};
+  % detector
+  \fill[laser] (14.35,0.05) rectangle (16.4,0.75);
+  \node[font=\sffamily\bfseries\scriptsize,text=white] at (15.375,0.4) {SiPM};
+  \node[font=\sffamily\scriptsize,color=muted,anchor=north] at (15.375,0.0) {one click per photon};
+\end{tikzpicture}
+\vspace{0.6em}
+
+{\color{laser}\rule{\linewidth}{0.8pt}}\par
+\vspace{0.4em}
+{\sffamily\large\bfseries Pranavishvar Hariprakash}\\[1pt]
+{\sffamily\small\color{muted} Engineering Physics \;\textbullet\; December 2026}
+\vspace{1.0em}
+
+\begin{abstractbox}
+{\sffamily\bfseries\color{laserdark}Abstract.}\;
+The aim of this project is to detect the light of a \SI{532}{nm} laser pointer one photon at a time with a silicon photomultiplier (SiPM), and to study how the photons are distributed in time. A laser pointer emits up to $\num{2.7e17}$ photons per second, while a SiPM can count only about $10^6$ per second, so the light must first be dimmed by about twelve orders of magnitude (an optical density, OD, of about 12). The project is split into two stages. In Stage~1, reported here, a three-level attenuator was built from cardboard boxes, a white card, a black tube with a pinhole, a welding filter and an ND filter. Its attenuation was first calculated level by level, and then measured with an L14G3 phototransistor and a hand-held multimeter. The welding filter has an experimental $\mathrm{OD} = 3.87\pm0.05$ (theoretical 4.29), and the card--tube--pinhole stage $\mathrm{OD} = 7.6\pm0.3$ (theoretical $6.96\pm0.15$). The full chain has $\mathrm{OD} = 12.4\pm0.3$, in agreement with the theoretical $12.15\pm0.27$, so the attenuator works as designed. In Stage~2 the phototransistor will be replaced by a SiPM with photon-counting electronics.
+\end{abstractbox}
+
+\begin{keybox}
+\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+ & \sffamily\bfseries\color{thcol}Theoretical & \sffamily\bfseries\color{excol}Experimental \\ \midrule
+Card + tube + pinhole & \textcolor{thcol}{$6.96\pm0.15$} & \textcolor{excol}{$\mathbf{7.6\pm0.3}$} \\
+Welding filter (shade 11) & \textcolor{thcol}{$4.29\pm0.2$} & \textcolor{excol}{$\mathbf{3.87\pm0.05}$} \\
+ND8 filter & \textcolor{thcol}{$0.90$} & $0.90$ (standard value) \\
+\textbf{Full chain} & \textcolor{thcol}{$\mathbf{12.15\pm0.27}$} & \textcolor{excol}{$\mathbf{12.4\pm0.3}$} \\
+\end{tabular}\\[4pt]
+{\small\color{muted}Optical densities. Throughout the report, \textcolor{thcol}{\textbf{blue}} boxes hold theoretical values and \textcolor{excol}{\textbf{orange}} boxes hold experimental ones. Up to \SI{2.7e17}{photons\per\second} from the laser $\rightarrow$ about \SI{e5}{photons\per\second} at the detector.}
+\end{keybox}
+
+\newpage
+%==========================================================
+\section{Motivation and project plan}
+%==========================================================
+
+\subsection{Why count photons?}
+Light is made of photons, and a light beam delivers them at random moments. If we count how many photons arrive in many equal time windows (say \SI{1}{ms} each), the counts change from window to window. The way they scatter around their average carries information about the source:
+\begin{itemize}
+  \item \textbf{Laser light} gives \emph{Poisson} statistics: the variance of the counts equals their mean.
+  \item \textbf{Thermal-like light} (for example, laser light scrambled by a moving diffuser) gives \emph{super-Poisson} statistics: the photons tend to arrive in bunches, so the variance is larger than the mean.
+\end{itemize}
+A convenient single number is the Mandel parameter
+\begin{equation}
+  Q = \frac{\mathrm{Var}(n) - \langle n\rangle}{\langle n\rangle},
+\end{equation}
+which is $Q = 0$ for Poisson light and $Q > 0$ for bunched light. Measuring $Q$ is a classic quantum-optics experiment. Its first requirement is a detector that registers photons one by one.
+
+\subsection{The problem: far too many photons}
+A single-photon detector needs very weak light. The numbers for this project are:
+\begin{itemize}
+  \item the laser pointer emits up to $\Phi_0 \approx \SI{2.7e17}{photons\per\second}$ (labelled \SI{100}{mW} maximum, Sec.~\ref{sec:budget});
+  \item the SiPM saturates above about \SI{e6}{counts\per\second}, and in complete darkness it already produces about \SI{e5}{counts\per\second} of ``dark counts'';
+  \item a useful signal is therefore around \SI{e5}{photons\per\second}.
+\end{itemize}
+The light must be reduced by a factor of about $10^{12}$, a thousand billion, and \emph{we must know that factor}, because it sets the expected count rate.
+
+\begin{infobox}{Optical density in one minute}
+The \emph{transmission} $T$ of a filter is the fraction of light it lets through. Its \emph{optical density} is
+\[
+  \mathrm{OD} = -\log_{10} T \qquad\Longleftrightarrow\qquad T = 10^{-\mathrm{OD}} .
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+OD & 1 & 2 & 3 & 6 & 12 \\ \midrule
+$T$ & 10\% & 1\% & 0.1\% & one in a million & one in $10^{12}$
+\end{tabular}
+\end{center}
+When several attenuators are stacked, their transmissions multiply, so their \textbf{ODs simply add}. For example, OD~7 followed by OD~4 and OD~1 gives OD~12.
+\end{infobox}
+
+\subsection{Two-stage plan}
+The project was divided into two stages (Fig.~\ref{fig:roadmap}):
+\begin{description}[leftmargin=0pt,font=\sffamily\bfseries\color{laserdark}]
+  \item[Stage 1, this report: the attenuator.] Build a cheap attenuator with OD $\approx 12$, calculate the OD of each level, and \emph{measure} each level with a simple phototransistor and multimeter before any expensive detector is used. The levels were measured in this order: (1)~the direct laser beam as a reference, (2)~the beam through the welding filter, and (3)~the light passing the white card, the tube and the pinhole.
+  \item[Stage 2, next: photon counting.] Replace the phototransistor with a SiPM, add the bias supply, amplifier, comparator and a microcontroller counter, and measure the photon statistics (Sec.~\ref{sec:stage2}).
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,
+  stage/.style={draw=laser,very thick,fill=laserlight,minimum height=3.6cm,align=left,text width=6.3cm,inner xsep=8pt,inner ysep=14pt,font=\footnotesize},
+  head/.style={fill=laser,text=white,font=\sffamily\bfseries\small,inner sep=4pt}]
+  \node[stage] (s1) at (0,0) {%
+    $\bullet$ build source box, tube, pinhole, filters\\
+    $\bullet$ calculate the OD of every level\\
+    $\bullet$ read out with phototransistor + multimeter\\
+    $\bullet$ measure: direct beam $\to$ welding filter $\to$ card + tube + pinhole\\
+    $\bullet$ compare experimental and theoretical OD};
+  \node[head] at (s1.north) {STAGE 1 \,\textbullet\, attenuator \,\textbullet\, done};
+  \node[stage,draw=ink!60,fill=black!4] (s2) at (8.0,0) {%
+    $\bullet$ SiPM on a home-made board\\
+    $\bullet$ \SI{37}{V} bias, amplifier, comparator\\
+    $\bullet$ Raspberry Pi Pico 2 counts pulses\\
+    $\bullet$ Raspberry Pi 5 analyses the counts\\
+    $\bullet$ Poisson vs.\ bunched light: measure $Q$};
+  \node[head,fill=ink!70] at (s2.north) {STAGE 2 \,\textbullet\, photon counting \,\textbullet\, next};
+  \draw[->,line width=2pt,laser] (s1.east) -- (s2.west);
+\end{tikzpicture}
+\caption{The two stages of the project. Stage~1 makes sure that a known, small number of photons reaches the detector. Stage~2 counts them.}
+\label{fig:roadmap}
+\end{figure}
+
+%==========================================================
+\section{The attenuator}
+%==========================================================
+The attenuator has three levels, one after another (Fig.~\ref{fig:optics}):
+\begin{enumerate}
+  \item \textbf{White card in a dark box, viewed through a tube and a pinhole.} The laser enters a $20\times20\times\SI{20}{cm}$ black-painted box through a \SI{1}{cm} hole and hits a matte white card head-on. The card scatters the light in all directions. A \SI{60}{cm} black tube (inner diameter \SI{4}{cm}, with four baffles of \SI{2}{cm} aperture to block stray reflections) looks at the bright spot at \ang{45}. At its far end, a small pinhole lets through only the light heading exactly along the tube. The distance from the spot to the pinhole is $L = 14 + 60 + 1.5 = \SI{75.5}{cm}$. This level does most of the work.
+  \item \textbf{Shade-11 welding filter}, a dark glass plate that absorbs most of the remaining light.
+  \item \textbf{ND8 neutral-density filter}, which passes $1/8$ of the light and is used to fine-tune the final rate.
+\end{enumerate}
+The pinhole, the welding filter, the ND filter and the detector sit in a separate light-tight detector box at the end of the tube (Fig.~\ref{fig:assembly}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_setup.pdf}
+\caption{Top view of the attenuation chain (not to scale), with the three attenuation levels highlighted. \textbf{Level~1} (green): the laser strikes the white card head-on, and the card scatters the light into the hemisphere in front of it (green wavefronts, dashed Lambertian lobe). The tube views the bright spot at $\theta=\ang{45}$, and the pinhole at distance $L$ accepts only a tiny solid angle. \textbf{Level~2} (orange): the welding filter. \textbf{Level~3} (blue): the ND8 filter, just in front of the detector.}
+\label{fig:optics}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.40\textwidth}\centering\includegraphics[width=\linewidth]{figs/setup_level1_attenuation.jpg}\caption{Source box with the tube, and the read-out}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.28\textwidth}\centering\includegraphics[width=\linewidth]{figs/setup_interior_without_laser.jpg}\caption{Inside the source box: tube port and card}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.28\textwidth}\centering\includegraphics[width=\linewidth]{figs/laser_mount.jpg}\caption{Laser clamped at the entrance hole}\end{subfigure}
+\caption{The apparatus as built. The box interior is painted black, the tube leaves the source box at \ang{45}, and the laser pointer is clamped at the entrance hole.}
+\label{fig:photos_setup}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figs/full_setup_side.jpg}\caption{Side view}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figs/full_setup_top.jpg}\caption{Top view}\end{subfigure}\\[4pt]
+\begin{subfigure}[b]{0.58\textwidth}\centering\includegraphics[width=\linewidth]{figs/detector_box_open.jpg}\caption{Detector box opened}\end{subfigure}
+\caption{The assembled attenuator. (a, b) The source box (left), with the laser pointer clamped at its entrance hole, is joined by the black tube to the detector box (right). (c) The detector box with its lid open: the tube enters from the left, and black partitions and slots hold the filters; the ND8 filter sits in the cardboard holder on the right.}
+\label{fig:assembly}
+\end{figure}
+
+
+
+\begin{infobox}{Laser safety}
+The laser is labelled up to \SI{100}{mW}, enough to damage the eye instantly. The beam is enclosed in the source box at all times. Alignment was done with a torch, never with the laser, and the laser was switched on only with the box lid closed. Some photographs in this report were taken with the lid open for illustration only.
+\end{infobox}
+
+%==========================================================
+\section{Theoretical attenuation of each level}
+%==========================================================
+\begin{inshort}
+The white card spreads the laser light over a whole hemisphere, and the pinhole \SI{75.5}{cm} away catches only a tiny piece of it: about one ten-millionth (OD~7). The welding filter and the ND filter add about OD~4 and OD~1.
+\end{inshort}
+
+\subsection{Level 1: white card, tube and pinhole}
+A matte white card is close to a \emph{Lambertian} (perfectly diffuse) reflector, described by Lambert's cosine law~\cite{Lambert1760,McCluney}. The card used here shows no visible glare under oblique illumination and was treated as a Lambertian reflector. If it reflects a fraction $\rho$ (its reflectance) of a beam of power $P$, the power sent per unit solid angle in a direction at angle $\theta$ from the card's normal is
+\begin{equation}
+  J(\theta) = \frac{\rho P}{\pi}\cos\theta \qquad [\si{W\per sr}] .
+\end{equation}
+This is brightest straight out from the card and falls off as $\cos\theta$, and it adds up to $\rho P$ over the hemisphere.
+
+\paragraph{Why $\pi$ and not $2\pi$?} A hemisphere covers a solid angle of $2\pi$, so light spread \emph{evenly} over it would have intensity $\rho P/2\pi$ in every direction. A Lambertian surface is not even: its intensity is $J_0\cos\theta$. Fixing $J_0$ by requiring that all the scattered light adds up to $\rho P$,
+\begin{equation}
+  \int_\text{hemisphere} J_0\cos\theta\,d\Omega
+  = J_0\int_0^{2\pi}\!d\phi\int_0^{\pi/2}\!\cos\theta\sin\theta\,d\theta
+  = J_0 \times 2\pi \times \tfrac{1}{2} = \pi J_0 = \rho P ,
+\end{equation}
+so $J_0 = \rho P/\pi$. In words: the average of $\cos\theta$ over the hemisphere is $\tfrac{1}{2}$, so the factor $2\pi$ becomes $2\pi\times\tfrac12 = \pi$. The light is concentrated towards the normal; at $\theta=\ang{45}$ the Lambertian intensity is $\sqrt{2}\approx1.41$ times the even-spread value. Using $\rho P/2\pi$ instead would raise the calculated OD of this level by $\log_{10}\sqrt{2} = 0.15$ (to 7.11).
+
+Real white surfaces follow the cosine law only approximately; measurements on reference whites show the largest deviations towards the mirror (specular) direction and at large angles of incidence~\cite{Bhandari2011}. Here the light strikes the card head-on, so any specular component is sent back towards the laser ($\theta=0$), well away from the tube at $\theta=\ang{45}$. A pinhole of area $a$ at distance $L$ covers a solid angle $\Omega = a/L^2$. The fraction of the beam that passes it is therefore
+\begin{equation}
+  f = \frac{J(\theta)\,\Omega}{P} = \frac{\rho\cos\theta\; a}{\pi L^2}
+  \;\stackrel{a=\pi r^2}{=}\; \rho\cos\theta\,\frac{r^2}{L^2} .
+  \label{eq:lambert}
+\end{equation}
+Two features make this fraction tiny: the pinhole is small ($r^2$), and it is far away ($1/L^2$, the inverse-square law).
+
+\paragraph{Pinhole area.} The pinhole was meant to be a round hole of \SI{1}{mm} diameter ($a = \SI{0.785}{mm^2}$). Photographs against a millimetre scale (Fig.~\ref{fig:pinhole}) show that the real opening is oval, about $0.5\times\SI{0.9}{mm}$:
+\begin{equation}
+  a = \frac{\pi}{4}(0.5)(0.9)\,\si{mm^2} = \SI{0.35 \pm 0.11}{mm^2},
+\end{equation}
+the same area as a round hole of radius $r_\text{eff} = \sqrt{a/\pi} = \SI{0.34}{mm}$. The $\pm30\%$ uncertainty reflects how sharply the hole's edges can be seen in the photographs.
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.25\textwidth}\centering\includegraphics[width=\linewidth]{figs/pinhole_horizontal.jpg}\caption{Horizontal size}\end{subfigure}\hspace{0.05\textwidth}
+\begin{subfigure}[b]{0.25\textwidth}\centering\includegraphics[width=\linewidth]{figs/pinhole_vertical.jpg}\caption{Vertical size}\end{subfigure}
+\caption{The pinhole (black card, foil behind) measured against a millimetre scale. The opening is oval, about $0.5\times\SI{0.9}{mm}$.}
+\label{fig:pinhole}
+\end{figure}
+
+
+\paragraph{Numbers.} With $\rho = 0.8\pm0.1$ (matte white paper), $\theta = \ang{45}\pm\ang{5}$ and $L = \SI{75.5 \pm 1}{cm}$:
+\begin{align}
+  f_\text{th} &= \frac{0.8\times\cos\ang{45}\times\SI{0.35}{mm^2}}{\pi\,(\SI{755}{mm})^2}
+               = \frac{\SI{0.198}{mm^2}}{\SI{1.791e6}{mm^2}} = \num{1.106e-7}, \\[2pt]
+  \mathrm{OD}_\text{1,th} &= -\log_{10}(\num{1.106e-7}) = 6.96 .
+\end{align}
+For the originally designed \SI{1}{mm} pinhole, the same formula would give $f = \num{2.48e-7}$ (OD 6.61).
+
+\paragraph{Uncertainty.} A relative error $\delta f/f$ changes the OD by $\delta\mathrm{OD} = 0.434\,\delta f/f$ (Table~\ref{tab:unc1}).
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Input & Relative uncertainty in $f$ & $\delta\mathrm{OD}$ \\
+\midrule
+$\rho = 0.8\pm0.1$ & 12.5\% & 0.054 \\
+$\theta = \ang{45}\pm\ang{5}$ \;($\tan\theta\,\delta\theta$) & 8.7\% & 0.038 \\
+$L = \SI{75.5 \pm 1}{cm}$ \;($2\,\delta L/L$) & 2.6\% & 0.011 \\
+Pinhole area $a$ & 30\% & 0.130 \\
+\midrule
+Total (added in quadrature) & & \textbf{0.147} \\
+\bottomrule
+\end{tabular}
+\caption{Uncertainty budget for the theoretical OD of Level 1.}
+\label{tab:unc1}
+\end{table}
+\begin{thbox}
+$\displaystyle \mathrm{OD}_\text{1,th} = 6.96 \pm 0.15$
+\end{thbox}
+
+\subsection{Level 2: welding filter}
+A welding filter's shade number $S$ is defined from its luminous transmittance $\tau_v$ (the transmittance weighted by the eye's sensitivity, for a standard CIE illuminant) by $S = 1 + \tfrac{7}{3}\log_{10}(1/\tau_v)$. This relation was introduced by Coblentz and Stair~\cite{Coblentz1938}, who wrote it as $\text{density} = \tfrac{3}{7}(\text{shade number}-1) = \log_{10}(1/\text{transmission})$, and it is the definition used in the current eye-protection standards EN~169~\cite{EN169} and ANSI/ISEA~Z87.1~\cite{ANSIZ87}. Solving for the OD:
+\begin{equation}
+  \mathrm{OD}_\text{2,th} = \frac{3(S-1)}{7} = \frac{3\times10}{7} = 4.29 \quad (S = 11),
+\end{equation}
+with a manufacturing tolerance of roughly $\pm0.2$. The shade is defined with the eye's colour sensitivity as a weighting, so the transmission at the single laser wavelength of \SI{532}{nm} may differ somewhat from it.
+\begin{thbox}
+$\displaystyle \mathrm{OD}_\text{2,th} = 4.29 \pm 0.2$
+\end{thbox}
+
+\subsection{Level 3: ND8 filter}
+An ND$n$ filter is a standard neutral-density filter that transmits $1/n$ of the light, so for ND8, $\mathrm{OD}_3 = \log_{10}8 = 0.90$. This standard value is used directly for Level~3 in both the theoretical and the experimental totals; the filter was not measured separately. An uncertainty of $\pm0.1$ allows for manufacturing tolerance.
+\begin{thbox}[before upper={\makebox[0pt][l]{\hspace*{-0.5em}\raisebox{0.1ex}{\sffamily\scriptsize\bfseries\color{thcol}STANDARD VALUE}}\hfill}]
+$\displaystyle \mathrm{OD}_3 = 0.90 \pm 0.1$
+\end{thbox}
+
+\subsection{Full chain and photon budget}\label{sec:budget}
+The ODs add:
+\begin{equation}
+  \mathrm{OD}_\text{tot,th} = 6.96 + 4.29 + 0.90 = 12.15 \pm 0.27,
+  \qquad T_\text{th} = 10^{-12.15} = \num{7.1e-13}.
+\end{equation}
+The laser is labelled with a maximum output of $P_\text{max} = \SI{100}{mW}$. Using this value makes every rate below an \emph{upper limit}. One photon at \SI{532}{nm} carries
+\begin{equation}
+  E_\gamma = \frac{hc}{\lambda}
+  = \frac{(\SI{6.626e-34}{J\,s})(\SI{2.998e8}{m\per s})}{\SI{532e-9}{m}}
+  = \SI{3.734e-19}{J} = \SI{2.33}{eV},
+\end{equation}
+so the laser emits at most
+\begin{equation}
+  \Phi_0 = \frac{P_\text{max}}{E_\gamma} = \frac{\SI{0.100}{W}}{\SI{3.734e-19}{J}}
+  = \SI{2.68e17}{photons\per\second}.
+\end{equation}
+After the full chain, at most $\Phi = \Phi_0\,T_\text{th} \approx \SI{1.9e5}{photons\per\second}$ reach the detector, right in the useful range. Table~\ref{tab:cascade} in Sec.~\ref{sec:compare} follows the photon rate through each level.
+
+%==========================================================
+\FloatBarrier
+\section{Read-out: how the light was measured}
+%==========================================================
+\begin{inshort}
+The phototransistor turns light into a tiny current. A resistor turns that current into a voltage, $V = IR$, which the multimeter reads. Bright light uses a small \SI{102}{\ohm} resistor. Weak light uses the multimeter's own large internal resistance, which therefore had to be measured.
+\end{inshort}
+
+\subsection{Detector: a phototransistor used as a photodiode}
+The detector is an L14G3 phototransistor (a small metal can with a lens on top, Fig.~\ref{fig:pt}). Only two of its three legs were used, the base and the collector, so it works as a simple \emph{photodiode}: each absorbed photon frees an electron, and the light produces a current $I_\text{ph}$ proportional to its power. No battery is needed (photovoltaic mode). Connecting a load resistance $R$ across the two legs gives a voltage
+\begin{equation}
+  V = I_\text{ph}\,R ,
+\end{equation}
+which the multimeter reads on its \SI{200}{mV} DC range (resolution \SI{0.1}{mV}). This stays proportional to the light as long as $V$ is small (a few mV, well below the \SI{26}{mV} thermal voltage of the junction). All readings used here are below \SI{5}{mV}.
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.47\textwidth}\centering\includegraphics[width=\linewidth]{figs/phototransistor_side.jpg}\caption{Side view: only collector and base are wired}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.47\textwidth}\centering\includegraphics[width=\linewidth]{figs/phototransistor_top.jpg}\caption{Top view: the lens window}\end{subfigure}
+\caption{The L14G3 phototransistor used as a photodiode.}
+\label{fig:pt}
+\end{figure}
+
+
+\subsection{The two measuring circuits}
+In both circuits the photodiode, the load and the meter are all connected \textbf{in parallel} across the same two points (Fig.~\ref{fig:circuit}):
+\begin{itemize}
+  \item \textbf{Circuit (a), bright light (direct beam).} A \SI{102}{\ohm} resistor sits across the photodiode, with the meter across the resistor. The meter's internal resistance $R_m$ is in parallel with it, but it is so large that it changes the load by only 0.01\%:
+  \begin{equation}
+    R_\text{eff} = \frac{R_L R_m}{R_L + R_m} = \frac{102 \times \num{822400}}{102 + \num{822400}}\,\si{\ohm} = \SI{101.99}{\ohm}.
+  \end{equation}
+  \item \textbf{Circuit (b), weak light (after attenuation).} No resistor. The meter's internal resistance $R_m$ is the only load, which gives a large voltage even from a nanoampere current. The result depends directly on $R_m$, so it was measured (Sec.~\ref{sec:calib}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.35\textwidth}\centering
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (0,0) to[pD,invert] (0,2.4) -- (2.2,2.4) to[R] (2.2,0) -- (0,0);
+  \draw (2.2,2.4) -- (4.0,2.4) to[voltmeter] (4.0,0) -- (2.2,0);
+  \node[left,align=right,font=\small] at (-0.75,1.2) {PD};
+  \node[right,align=left,font=\small] at (2.55,1.2) {$R_L$\\\SI{102}{\ohm}};
+  \node[right,font=\small] at (4.45,1.2) {$R_m$};
+  \node[above,font=\scriptsize] at (0,2.45) {B (anode, +)};
+  \node[below,font=\scriptsize] at (0,-0.05) {C (cathode)};
+\end{circuitikz}
+\caption{Direct beam: $I = V/R_\text{eff}$}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.28\textwidth}\centering
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (0,0) to[pD,invert] (0,2.4) -- (2.0,2.4) to[voltmeter] (2.0,0) -- (0,0);
+  \node[left,font=\small] at (-0.75,1.2) {PD};
+  \node[right,font=\small] at (2.45,1.2) {$R_m$};
+\end{circuitikz}
+\caption{Attenuated: $I = V/R_m$}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.33\textwidth}\centering
+\begin{circuitikz}[scale=0.8,transform shape]
+  \draw (0,0) to[battery1] (0,2.4) to[R] (2.6,2.4) to[voltmeter] (2.6,0) -- (0,0);
+  \node[left,font=\small] at (-0.45,1.2) {\SI{1.5}{V}};
+  \node[above,font=\small] at (1.3,2.75) {$R_s = \SI{9.6}{k\ohm}$};
+  \node[right,font=\small] at (3.05,1.2) {$V_1$};
+\end{circuitikz}
+\caption{Calibration of $R_m$}
+\end{subfigure}
+\caption{Circuits used. (a) and (b): the photodiode (L14G3 base--collector junction, no bias), the load and the meter are all in parallel. (c): circuit used to measure the meter's input resistance.}
+\label{fig:circuit}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.50\textwidth}\centering\includegraphics[width=\linewidth]{figs/circuit_without_welding_lens.jpg}\caption{Circuit (a): \SI{102}{\ohm} in parallel with the photodiode and the meter}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.17\textwidth}\centering\includegraphics[width=\linewidth]{figs/circuit_with_welding_lens.jpg}\caption{Circuit (b): resistor removed}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.27\textwidth}\centering\includegraphics[width=\linewidth]{figs/overall_measurement_setup.jpg}\caption{Meter on the \SI{200}{mV} range}\end{subfigure}
+\caption{The two measuring circuits as built on the breadboard. In (b) the resistor sits unconnected on the board, so the meter is the only load.}
+\label{fig:photos_det}
+\end{figure}
+
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{llll}
+\toprule
+Measurement & Circuit & Meter range & Current from reading \\
+\midrule
+Direct beam (reference) & (a) \SI{102}{\ohm} & \SI{200}{mV} & $I = V/\SI{101.99}{\ohm}$ \\
+Through welding filter & (b) meter only & \SI{200}{mV} & $I = (V-V_\text{bg})/R_m$ \\
+Card + tube + pinhole & (b) meter only & \SI{200}{mV} & $I = (V-V_\text{bg})/R_m$ \\
+Meter calibration & (c) & \SI{2}{V} & $R_m = R_s V_1/(V_0-V_1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Measuring the multimeter's internal resistance}\label{sec:calib}
+In circuit (c) of Fig.~\ref{fig:circuit}, a \SI{1.5}{V} cell, a series resistor $R_s = \SI{9.6}{k\ohm}$ and the meter form a voltage divider. Connected directly across the cell, the meter reads $V_0 = \SI{1.560}{V}$. Through $R_s$, it reads $V_1 = \SI{1.542}{V}$, slightly less, because a little voltage drops across $R_s$. Then
+\begin{equation}
+  R_m = R_s\,\frac{V_1}{V_0 - V_1} = \SI{9.6}{k\ohm}\times\frac{1.542}{0.018} = \SI{822}{k\ohm}.
+\end{equation}
+The $\pm\SI{1}{mV}$ uncertainty in $V_0 - V_1$ dominates (5.6\%), so
+\begin{resultbox}
+$R_m = \SI{0.82 \pm 0.05}{M\ohm}$
+\end{resultbox}
+This is about twelve times smaller than the \SI{10}{M\ohm} usually assumed for digital multimeters. Assuming \SI{10}{M\ohm} would have made every weak-light OD wrong by $+1.09$.
+
+\subsection{Recording the readings}
+The meter display flickers by $\pm\SI{0.1}{mV}$, and the laser's output drifts slowly. Each measurement was therefore filmed with a phone for about \SI{60}{s}, and the display was read every \SI{0.5}{s} (116 to 130 readings per run). The meter itself updates only two to three times per second, so neighbouring readings are not independent. The error of the mean was computed with half the number of readings:
+\begin{equation}
+  \sigma_{\bar V} = \frac{\sigma_V}{\sqrt{N/2}} .
+\end{equation}
+To cancel the laser's drift, measurements that are compared use the same window, the first \SI{10}{s} after switching the laser on. With the laser off, circuit (b) reads between 0.0 and \SI{0.1}{mV}. This background, $V_\text{bg} = \SI{0.05 \pm 0.03}{mV}$, is subtracted from every circuit (b) reading.
+
+%==========================================================
+\FloatBarrier
+\section{Measurements, level by level}
+%==========================================================
+\begin{inshort}
+First the full laser beam is measured as the reference. Then the same beam through the welding filter, and the ratio gives the filter's OD. Finally, the light scattered by the card through the pinhole is measured close to the card and scaled out to the real distance.
+\end{inshort}
+
+\subsection{Step 1: direct laser beam (reference)}\label{sec:step1}
+The photodiode was placed in the direct beam at the position of the card, using circuit (a) (Fig.~\ref{fig:step1}). Fig.~\ref{fig:timeseries} (top) shows the readings (raw data: Data~1, Appendix~\ref{app:raw}).
+
+
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Readings & 122 over \SI{61}{s} \\
+Mean, first \SI{10}{s} ($N=20$) & \SI{3.850}{mV}, $\sigma = \SI{0.051}{mV}$ \\
+Error of the mean & \SI{0.016}{mV} \\
+Mean, full record & \SI{3.62}{mV} (slow downward drift, $\approx10\%$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{equation}
+  I_A = \frac{V_A}{R_\text{eff}} = \frac{\SI{3.850}{mV}}{\SI{101.99}{\ohm}} = \SI{37.75}{\micro A}.
+\end{equation}
+This current is the reference ($T = 1$) for every other measurement.
+
+\begin{figure}[tp]
+\centering
+\begin{subfigure}[b]{0.30\textwidth}\centering\includegraphics[width=\linewidth]{figs/direct_laser_on_phototransistor.jpg}\caption{Step 1: direct beam on the photodiode}\label{fig:step1}\end{subfigure}\hspace{0.06\textwidth}
+\begin{subfigure}[b]{0.30\textwidth}\centering\includegraphics[width=\linewidth]{figs/laser_through_welding_lens.jpg}\caption{Step 2: beam through the welding filter}\label{fig:step2}\end{subfigure}
+\caption{The photodiode at the card position inside the source box. (Photographed with the lid open; all measurements were made with the lid closed.)}
+\label{fig:steps12}
+\end{figure}
+
+
+
+
+\subsection{Step 2: through the welding filter}\label{sec:step2}
+Without moving the photodiode, the shade-11 filter was placed in the beam (Fig.~\ref{fig:step2}) and the circuit was switched to (b) (Fig.~\ref{fig:timeseries}, bottom; raw data: Data~2, Appendix~\ref{app:raw}).
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/user_timeseries.png}
+\caption{Meter readings of Data~1 and Data~2, sampled every \SI{0.5}{s} (orange: experimental readings). The shaded first \SI{10}{s} is the window used to compare the two and compute the welding-filter OD.}
+\label{fig:timeseries}
+\end{figure}
+
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Readings & 130 over \SI{65}{s} \\
+Mean, first \SI{10}{s} ($N=20$) & \SI{4.255}{mV}, $\sigma = \SI{0.060}{mV}$ \\
+Background (laser off) & \SI{0.05 \pm 0.03}{mV} \\
+Net signal & \SI{4.205}{mV} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{align}
+  I_C &= \frac{V_C - V_\text{bg}}{R_m} = \frac{\SI{4.205}{mV}}{\SI{822.4}{k\ohm}} = \SI{5.11}{nA},\\
+  T_2 &= \frac{I_C}{I_A} = \frac{\SI{5.113e-9}{A}}{\SI{3.775e-5}{A}} = \num{1.354e-4},\\
+  \mathrm{OD}_\text{2,exp} &= -\log_{10}(\num{1.354e-4}) = 3.87 .
+\end{align}
+Later in the record the reading jumps in steps (to \SI{4.75}{mV}, then \SI{2.5}{mV}). Sudden steps like these point to a disturbance around the box rather than a change in the laser, so they are included as a systematic uncertainty:
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Source & $\delta\mathrm{OD}$ \\
+\midrule
+Meter resistance $R_m$ ($\pm5.6\%$) & 0.024 \\
+Steps in the record ($\pm10\%$) & 0.040 \\
+Laser drift between Steps 1 and 2 ($\pm5\%$) & 0.020 \\
+Statistics and background & $<0.01$ \\
+\midrule
+Total & \textbf{0.051} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{expbox}
+$\displaystyle \mathrm{OD}_\text{2,exp} = 3.87 \pm 0.05$
+\end{expbox}
+
+
+
+\subsection{Step 3: white card, tube and pinhole}\label{sec:step3}
+At the real distance of \SI{75.5}{cm}, the expected current is only $I_A f_\text{th}\approx\SI{4}{pA}$, which gives \SI{0.003}{mV} across the meter. That is far below its noise level of about \SI{0.05}{mV}, too little to measure. Instead, the same pinhole was taped over the photodiode, and the photodiode was moved close to the card: on a stand at the height of the laser spot, along a \ang{45} line marked in centimetres (Fig.~\ref{fig:photos_c}). Readings were taken at $L = 3$, 5 and \SI{7}{cm} with circuit (b) (raw data: Data~3--5, Appendix~\ref{app:raw}) and then scaled to \SI{75.5}{cm} with the inverse-square law.
+\begin{figure}[tbp]
+\centering
+\begin{subfigure}[b]{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figs/setup_OD_box_tube.jpg}\caption{Photodiode with the pinhole on its stand, facing the laser spot}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.62\textwidth}\centering\includegraphics[width=\linewidth]{figs/scale_45deg.jpg}\caption{Floor scale on the \ang{45} line used to set the distance $L$}\end{subfigure}
+\caption{Step 3: measuring the light scattered by the card through the pinhole at short distances.}
+\label{fig:photos_c}
+\end{figure}
+
+
+
+
+The measured fraction at each distance is
+\begin{equation}
+  f(L) = \frac{(V_L - V_\text{bg})/R_m}{I_A}.
+\end{equation}
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$L$ & $N$ & $\bar V_L$ & $V_L - V_\text{bg}$ & $I_L$ & $f_\text{exp}$ & $f_\text{th}$ & $f_\text{exp}/f_\text{th}$ \\
+{[cm]} & & [mV] & [mV] & [nA] & & & \\
+\midrule
+3 & 120 & 0.389 & 0.339 & 0.412 & \num{1.09e-5} & \num{7.00e-5} & 0.16 \\
+5 & 112 & 0.272 & 0.222 & 0.270 & \num{7.15e-6} & \num{2.52e-5} & 0.28 \\
+7 & 122 & 0.057 & $0.01\pm0.02$ & $<0.06$ & $<\num{1.6e-6}$ & \num{1.29e-5} & $<0.13$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scaling to the real distance.} Following Eq.~\eqref{eq:lambert}, the fraction falls as $1/L^2$, so each measured point predicts the fraction at $L_0 = \SI{75.5}{cm}$:
+\begin{equation}
+  f(L_0) = f_\text{exp}(L)\left(\frac{L}{L_0}\right)^2 .
+\end{equation}
+\begin{align}
+  L=\SI{3}{cm}:&\quad f(L_0) = \num{1.092e-5}\times(3/75.5)^2 = \num{1.72e-8} \;\Rightarrow\; \mathrm{OD} = 7.76,\\
+  L=\SI{5}{cm}:&\quad f(L_0) = \num{7.15e-6}\times(5/75.5)^2 = \num{3.14e-8} \;\Rightarrow\; \mathrm{OD} = 7.50.
+\end{align}
+The \SI{7}{cm} reading is consistent with zero and serves only as an upper limit. Averaging the two estimates, and combining the spread between them ($\pm0.13$), the meter resolution and background on these tiny signals ($\pm0.15$), the distance uncertainty of $\pm\SI{3}{mm}$ ($\pm0.08$), laser drift between Steps 1 and 3 ($\pm0.11$) and $R_m$ ($\pm0.02$), gives
+\begin{expbox}
+$\displaystyle \mathrm{OD}_\text{1,exp} = 7.6 \pm 0.3$
+\end{expbox}
+The readings do not follow one clean power law. The 3 and \SI{5}{cm} points alone would give a slope of $-0.8$, which predicts \SI{0.17}{mV} at \SI{7}{cm}, but almost nothing was measured there. This points to a problem with the detector rather than with the scattering law (Sec.~\ref{sec:compare}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figs/user_scatter.png}
+\caption{Transmitted fraction of Level~1 against distance from the laser spot. Blue line: theoretical Lambertian prediction for the measured pinhole ($a=\SI{0.35}{mm^2}$). Orange points: experimental values at \SI{3}{cm} and \SI{5}{cm} (Data~3, 4); dashed lines extrapolate them with $1/L^2$ to the working distance $L_0=\SI{75.5}{cm}$ (dotted line), where the squares give the extrapolated values. The \SI{7}{cm} reading (Data~5) is consistent with zero and is not plotted.}
+\label{fig:scatter}
+\end{figure}
+
+%==========================================================
+\section{Comparing the full chain}\label{sec:compare}
+%==========================================================
+\begin{inshort}
+Experimental and theoretical ODs of the full chain agree within the uncertainties: OD~12.4 versus 12.15. The attenuator really does reduce the light by about $10^{12}$.
+\end{inshort}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+Level & \textcolor{thcol}{\textbf{$\mathrm{OD}$ theoretical}} & \textcolor{excol}{\textbf{$\mathrm{OD}$ experimental}} & Difference \\
+\midrule
+1: card + tube + pinhole ($a=\SI{0.35}{mm^2}$) & \textcolor{thcol}{$6.96\pm0.15$} & \textcolor{excol}{$7.6\pm0.3$} & $+0.66\pm0.34$ \\
+2: welding filter, shade 11 & \textcolor{thcol}{$4.29\pm0.2$} & \textcolor{excol}{$3.87\pm0.05$} & $-0.42\pm0.21$ \\
+3: ND8 & \textcolor{thcol}{$0.90\pm0.1$} & $0.90$ (standard) & --- \\
+\midrule
+\rowcolor{laserlight}\textbf{Full chain} & \textcolor{thcol}{$\mathbf{12.15\pm0.27}$} & \textcolor{excol}{$\mathbf{12.4\pm0.3}$} & $\mathbf{+0.24\pm0.42}$ \\
+\bottomrule
+\end{tabular}
+\caption{Theoretical and experimental optical densities. For the ND8 filter, the standard value $\mathrm{OD} = \log_{10}8 = 0.90$ is used in both totals; it was not measured separately.}
+\label{tab:summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textcolor{thcol}{\textbf{Theoretical}}} & \multicolumn{2}{c}{\textcolor{excol}{\textbf{Experimental}}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\sffamily After level & $T_k$ & $\Phi$ [\si{s^{-1}}] & $T_k$ & $\Phi$ [\si{s^{-1}}] \\
+\midrule
+Laser output ($P_\text{max}=\SI{100}{mW}$) & --- & \num{2.68e17} & --- & \num{2.68e17} \\
+Card + tube + pinhole & \num{1.11e-7} & \num{2.96e10} & \num{2.34e-8} & \num{6.3e9} \\
+Welding filter & \num{5.18e-5} & \num{1.53e6} & \num{1.35e-4} & \num{8.5e5} \\
+ND8 & \num{0.125} & \num{1.9e5} & \num{0.125} & \num{1.1e5} \\
+\midrule
+Total & \num{7.1e-13} & & \num{4.1e-13} & \\
+\bottomrule
+\end{tabular}
+\caption{Photon rate after each level, for the labelled maximum laser power of \SI{100}{mW}, using theoretical and experimental transmissions.}
+\label{tab:cascade}
+\end{table}
+
+The experimental full-chain attenuation, $\mathrm{OD}_\text{exp} = 12.4\pm0.3$ ($T\approx\num{4e-13}$), agrees with the theoretical $12.15\pm0.27$ to within $0.6\sigma$. The design goal of about twelve orders of magnitude is met. For the labelled maximum laser power, at most about \SIrange{1.1e5}{1.9e5}{photons\per\second} reach the detector (Table~\ref{tab:cascade}). That is close to the SiPM's dark-count rate, so the ND filters will be used to fine-tune the rate once the SiPM is installed.
+
+\subsection{Why the individual levels differ}
+The experimental values of the two measured levels differ from theory in opposite directions, and the differences partly cancel:
+\begin{itemize}
+  \item \textbf{Welding filter} (experimental value 0.42 lower): the filter lets through about $2.6\times$ more green light than its shade number suggests. This is plausible, because the shade is an eye-weighted average and green-tinted filters can transmit more near the eye's peak sensitivity. A further effect: cheap green lasers can leak invisible infrared light (\SI{808}{nm}, \SI{1064}{nm}). The welding filter blocks it, but it would add to the reference reading in Step~1, which makes the measured OD slightly too \emph{high}. The true green-light OD may therefore be a little lower still.
+  \item \textbf{Card + tube + pinhole} (experimental value 0.66 higher): close to the card, the signal was 3 to 6 times weaker than predicted and did not fall as $1/L^2$. The most likely reason is the phototransistor's built-in lens. The formula assumes that all light through the pinhole reaches the detector, but the lens forms a blurred image of the bright spot that is larger than the tiny silicon chip, so part of it misses. The measured value is therefore best read as an \emph{upper limit}. The SiPM in Stage~2 has a flat \(2\times\SI{2}{mm}\) sensor with no lens, so the formula should fit it better.
+  \item \textbf{Pinhole size matters most:} the real hole has only 45\% of the designed area, which alone raises the theoretical OD by 0.35. It is also the largest single uncertainty in the calculation.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item The laser's power drifts by about 10\% per minute and is not known absolutely; all photon rates assume the labelled \SI{100}{mW} maximum.
+  \item The multimeter's \SI{0.1}{mV} resolution limits the weakest readings (Step~3), which had to be measured close to the card and extrapolated.
+  \item The ND8 filter was not measured; its standard value (OD 0.90) was used. The card's reflectance was not measured either; a typical value for matte white paper ($\rho = 0.8$) was used.
+\end{itemize}
+
+\subsection{Practical lessons}
+\begin{itemize}
+  \item Measure the multimeter's internal resistance before relying on it as a load.
+  \item Film the display and average many readings, instead of writing down one flickering number.
+  \item Compare readings taken over the same time window after switch-on, so that laser drift cancels.
+  \item Always record a background reading with the laser off, and subtract it.
+\end{itemize}
+
+%==========================================================
+\section{Stage 2: photon counting (next)}\label{sec:stage2}
+%==========================================================
+With the attenuator characterised, Stage~2 puts the single-photon detector at the end of the chain. Fig.~\ref{fig:stage2} shows the planned read-out.
+
+
+
+\begin{itemize}
+  \item \textbf{Detector:} a SiPM, an array of tiny avalanche photodiodes biased above breakdown, so that one photon triggers a measurable pulse. It is mounted on a home-made copper board with its load resistor and filter capacitor.
+  \item \textbf{Bias:} about \SI{37}{V} from the Pico's \SI{5}{V} USB supply, using an XL6009 boost converter followed by an RC filter to remove switching noise.
+  \item \textbf{Pulse processing:} a two-stage OPA2354 amplifier (gain about 121) and a TLV3501 comparator with an adjustable threshold set just above the noise.
+  \item \textbf{Counting:} a Raspberry Pi Pico~2 counts comparator edges in fixed time windows. A Raspberry Pi~5 builds the count histogram and computes the mean, variance and Mandel $Q$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=0.45cm,
+  blk/.style={draw=laser,thick,fill=laserlight,align=center,font=\scriptsize,minimum height=1.25cm,text width=1.85cm}]
+  \node[blk] (att) {attenuator\\(OD $\approx12$)\\Stage 1};
+  \node[blk,right=of att] (sipm) {SiPM\\AFBR-S4N22\\P014M};
+  \node[blk,right=of sipm] (amp) {2-stage\\amplifier\\OPA2354, $\times121$};
+  \node[blk,right=of amp] (cmp) {comparator\\TLV3501\\threshold};
+  \node[blk,right=of cmp] (pico) {Pico 2\\counts pulses\\per window};
+  \node[blk,right=of pico] (pi) {Pi 5\\histograms,\\mean, Var, $Q$};
+  \node[blk,below=0.6cm of sipm,fill=white] (bias) {\SI{37}{V} bias\\XL6009 boost\\+ RC filter};
+  \foreach \a/\b in {att/sipm,sipm/amp,amp/cmp,cmp/pico,pico/pi} \draw[->,thick] (\a) -- (\b);
+  \draw[->,thick] (bias) -- (sipm);
+  \node[font=\scriptsize,color=muted,below=0.1cm of att] {$\sim\!\SI{e5}{photons/s}$};
+\end{tikzpicture}
+\caption{Planned Stage~2 read-out. Each detected photon produces a short pulse that is amplified, turned into a clean digital edge by the comparator and counted by the microcontroller.}
+\label{fig:stage2}
+\end{figure}
+
+\paragraph{Planned measurements.}
+\begin{enumerate}
+  \item \textbf{Dark counts:} laser off, box closed, to find the background rate.
+  \item \textbf{Linearity and chain check:} count rate with ND filters added and removed. The rate should change by exactly the filter factors, and the absolute rate tests Stage~1's OD of about 12 directly.
+  \item \textbf{Laser light:} count statistics should be Poisson, $Q \approx 0$.
+  \item \textbf{Thermal-like light:} the beam scrambled by a moving diffuser (for example, rotating ground glass) should give bunched, super-Poisson counts, $Q > 0$.
+\end{enumerate}
+\paragraph{Points to watch.} After each pulse the detector and counter are briefly blind (dead time). At high rates this hides counts and makes the statistics look \emph{sub}-Poisson ($Q<0$), a false signal, so the rate will be kept well below \SI{e6}{s^{-1}}. Dark counts will be measured and subtracted. Both expected results ($Q=0$ for the laser, $Q>0$ for scrambled light) can also be explained by classical wave theory, so this experiment demonstrates photon-counting statistics. It does not prove that the light is non-classical.
+
+%==========================================================
+\section{Conclusion}
+%==========================================================
+Stage~1 of the project is complete. A cardboard-based three-level attenuator for single-photon counting at \SI{532}{nm} was built, its attenuation was calculated level by level, and each level was measured with a phototransistor and a hand-held multimeter. Two details turned out to matter for reliable results: measuring the multimeter's internal resistance (\SI{0.82}{M\ohm}, not \SI{10}{M\ohm}) and filming the display so that many readings could be averaged. The measured ODs are $3.87\pm0.05$ for the welding filter and $7.6\pm0.3$ for the card--tube--pinhole stage (likely an upper limit). Together with the standard ND8 value (OD 0.90), the full chain gives
+\begin{center}
+\expval{\sffamily\scriptsize\bfseries\color{excol}EXPERIMENTAL\enspace\normalfont\normalsize\color{black}$\mathrm{OD}_\text{exp} = 12.4\pm0.3$}
+\quad versus\quad
+\thval{\sffamily\scriptsize\bfseries\color{thcol}THEORETICAL\enspace\normalfont\normalsize\color{black}$\mathrm{OD}_\text{th} = 12.15\pm0.27$}
+\end{center}
+The attenuator reduces up to \SI{2.7e17}{photons\per\second} to roughly \SI{e5}{photons\per\second}, the right level for a SiPM. Stage~2 will count these photons directly and use the count rate as the final, independent check of the attenuation.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{Coblentz1938} W.~W.~Coblentz and R.~Stair, \emph{Spectral-Transmissive Properties and Use of Colored Eye-Protective Glasses}, National Bureau of Standards Circular C421 (U.S. Government Printing Office, Washington, 1938), p.~19; formula originally given in W.~W.~Coblentz and R.~Stair, J.\ Opt.\ Soc.\ Am.\ \textbf{20}, 624 (1930).
+\bibitem{EN169} EN 169:2002, \emph{Personal eye-protection --- Filters for welding and related techniques --- Transmittance requirements and recommended use} (European Committee for Standardization, Brussels, 2002).
+\bibitem{ANSIZ87} ANSI/ISEA Z87.1, \emph{American National Standard for Occupational and Educational Personal Eye and Face Protection Devices} (American National Standards Institute / International Safety Equipment Association).
+\bibitem{Lambert1760} J.~H.~Lambert, \emph{Photometria, sive de mensura et gradibus luminis, colorum et umbrae} (Eberhard Klett, Augsburg, 1760).
+\bibitem{McCluney} W.~R.~McCluney, \emph{Introduction to Radiometry and Photometry} (Artech House, Boston, 1994).
+\bibitem{Bhandari2011} A.~Bhandari, B.~Hamre, \O.~Frette, L.~Zhao, J.~J.~Stamnes and M.~Kildemo, ``Bidirectional reflectance distribution function of Spectralon white reflectance standard illuminated by incoherent unpolarized and plane-polarized light,'' Appl.\ Opt.\ \textbf{50}, 2431 (2011).
+\end{thebibliography}
+
+\appendix
+\section{Raw data}\label{app:raw}
+All readings are in mV on the multimeter's \SI{200}{mV} range, read from the videos every \SI{0.5}{s} and listed in time order. Each data set is written as a Python list so that it can be copied straight into code. \texttt{None} marks a frame caught while the display was changing (unreadable, excluded from the averages).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llllc}
+\toprule
+Data & Setup & Circuit & Used in & Readings \\
+\midrule
+Data 1 & direct laser beam (no attenuator) & (a) \SI{102}{\ohm} & Sec.~\ref{sec:step1} & 122 \\
+Data 2 & through the welding filter & (b) meter only & Sec.~\ref{sec:step2} & 130 \\
+Data 3 & card + pinhole, $L=\SI{3}{cm}$ & (b) meter only & Sec.~\ref{sec:step3} & 124 \\
+Data 4 & card + pinhole, $L=\SI{5}{cm}$ & (b) meter only & Sec.~\ref{sec:step3} & 116 \\
+Data 5 & card + pinhole, $L=\SI{7}{cm}$ & (b) meter only & Sec.~\ref{sec:step3} & 123 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Constants.}
+\begin{lstlisting}
+R_load = 102.0          # ohm, load resistor in circuit (a)
+R_meter = 0.8224e6      # ohm, measured meter input resistance (+/- 0.046e6)
+V_bg = 0.05             # mV, laser-off background in circuit (b) (+/- 0.03)
+dt = 0.5                # s, time between readings
+\end{lstlisting}
+
+\paragraph{Data 1 (direct laser, \SI{102}{\ohm} load).}
+\begin{lstlisting}
+# Data 1: direct laser, 102 ohm load, mV (122 readings)
+data1 = [
+    3.9, 3.8, 3.9, 3.9, 3.9, 3.9, 3.8, 3.8, 3.8, 3.9, 3.8, 3.8, 3.8, 3.9, 3.9,
+    3.8, 3.9, 3.9, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 3.9, 3.8, 3.8, 3.9, 3.9, 3.9,
+    4.0, 3.6, 3.6, 3.6, 3.6, 3.6, 3.6, 3.7, 3.6, 3.6, 3.7, 3.7, 3.7, 3.7, 3.7,
+    3.6, 3.7, 3.6, 3.7, 3.8, 3.8, 3.7, 3.7, 3.6, 3.6, 3.6, 3.6, 3.7, 3.8, 3.6,
+    3.6, 3.7, 3.7, 3.6, 3.7, 3.6, 3.6, 3.6, 3.6, 3.6, 3.5, 3.5, 3.4, 3.6, 3.5,
+    3.9, 3.4, 3.4, 3.4, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.4, 3.3, 3.4,
+    3.3, 3.3, 3.3, 3.4, 3.5, 3.4, 3.4, 3.4, 3.4, 3.4, 3.5, 3.5, 3.4, 3.5, 3.6,
+    3.6, 3.7, 3.7, 3.5, 3.6, 3.5, 3.6, 3.5, 3.6, 3.5, 3.5, 3.5, 3.5, 3.4, 3.4,
+    3.4, 3.4,
+]
+\end{lstlisting}
+
+\paragraph{Data 2 (through the welding filter, meter only).}
+\begin{lstlisting}
+# Data 2: through welding filter, meter only, mV (130 readings)
+data2 = [
+    4.2, 4.2, 4.3, 4.2, 4.4, 4.3, 4.3, 4.2, 4.3, 4.3, 4.2, 4.2, 4.3, 4.2, 4.2,
+    4.3, 4.3, 4.3, 4.2, 4.2, 4.2, 4.3, 4.2, 4.3, 4.2, 4.2, 4.3, 4.2, 4.2, 4.3,
+    4.3, 4.2, 4.4, 4.3, 4.3, 4.4, 4.3, 4.3, 4.3, 4.3, 4.2, 4.3, 4.3, 4.3, 4.3,
+    4.2, 4.9, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.3, 4.4, 4.9, 4.8, 4.8, 4.8, 4.8,
+    4.8, 4.8, 4.8, 4.8, 4.9, 4.8, 4.8, 4.8, 4.8, 4.8, 4.8, 4.7, 4.8, 4.7, 4.8,
+    4.8, 4.7, 4.8, 4.7, 4.7, 4.7, 4.7, 4.7, 4.7, 4.7, 4.7, 4.6, 4.6, 4.7, 4.6,
+    4.6, 4.7, 3.5, 2.6, 2.6, 2.6, 2.9, 3.0, 2.8, 2.5, 2.7, 2.4, 2.3, 2.5, 2.4,
+    2.3, 2.2, 2.0, 2.0, 2.0, 2.3, 2.2, 2.1, 2.2, 2.4, 2.4, 2.3, 2.4, 2.6, 2.7,
+    2.9, 2.5, 2.5, 2.4, 2.4, 2.8, 3.1, 3.0, 3.0, 3.0,
+]
+\end{lstlisting}
+
+\paragraph{Data 3 (white card + pinhole at $L = \SI{3}{cm}$, meter only).}
+\begin{lstlisting}
+# Data 3: card + pinhole, L = 3 cm, meter only, mV (124 readings)
+data3 = [
+    0.4, 0.5, 0.4, 0.5, 0.4, 0.5, 0.3, 0.4, 0.4, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4,
+    0.4, 0.4, 0.4, 0.4, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5, 0.3, 0.5, 0.3, 0.3,
+    0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.3, 0.4, 0.5, 0.4, 0.4, 0.5, 0.4, 0.5,
+    0.4, 0.4, 0.4, 0.4, 0.3, 0.4, 0.3, 0.3, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4,
+    0.4, 0.4, 0.5, 0.4, 0.4, 0.4, 0.3, 0.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, None,
+    0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.3, None, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4,
+    0.4, 0.4, 0.4, 0.4, 0.4, 0.4, None, 0.4, 0.4, 0.3, 0.4, 0.5, 0.3, 0.3, 0.3,
+    0.3, 0.3, 0.4, 0.4, None, 0.4, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3,
+    0.4, 0.4, 0.3, 0.3,
+]
+\end{lstlisting}
+
+\paragraph{Data 4 (white card + pinhole at $L = \SI{5}{cm}$, meter only).}
+\begin{lstlisting}
+# Data 4: card + pinhole, L = 5 cm, meter only, mV (116 readings)
+data4 = [
+    0.3, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3, 0.2, 0.3, 0.2,
+    0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.4, 0.3, 0.4, 0.3, 0.3, 0.3, 0.4, 0.2,
+    0.3, 0.3, 0.2, 0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.4, 0.3, 0.3, None, 0.3, 0.3,
+    0.2, 0.3, 0.2, 0.3, 0.3, 0.3, 0.3, 0.2, None, 0.3, 0.4, 0.3, 0.2, 0.4, 0.3,
+    0.2, 0.3, 0.4, 0.3, 0.3, 0.3, None, 0.4, 0.3, 0.3, 0.2, 0.2, 0.1, 0.1, 0.2,
+    0.0, 0.1, 0.0, 0.2, 0.2, 0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.3, 0.3, 0.3, 0.3,
+    0.3, 0.3, 0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3,
+    0.2, 0.3, 0.2, 0.3, None, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3,
+]
+\end{lstlisting}
+{\small\color{muted}In Data 4, readings 71--82 (35--41\,s) dip to 0.0--0.2\,mV. They are kept in the mean (0.272\,mV; 0.288\,mV without them, a 0.03 change in OD, well inside the quoted error).\par}
+
+\paragraph{Data 5 (white card + pinhole at $L = \SI{7}{cm}$, meter only).}
+\begin{lstlisting}
+# Data 5: card + pinhole, L = 7 cm, meter only, mV (123 readings)
+data5 = [
+    0.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.1, 0.1, 0.0, 0.1, 0.0, 0.1, 0.0, 0.0, 0.0,
+    0.0, 0.1, 0.1, 0.0, 0.1, 0.1, 0.0, 0.1, 0.2, 0.1, 0.0, 0.0, 0.0, 0.1, 0.1,
+    0.0, 0.0, 0.1, 0.0, 0.1, 0.0, 0.1, 0.1, 0.1, 0.0, 0.1, 0.0, 0.1, 0.1, 0.0,
+    0.1, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.0, 0.0, 0.1, 0.1, 0.1,
+    0.0, 0.0, 0.1, 0.0, 0.1, 0.0, 0.1, 0.1, 0.0, 0.2, 0.1, None, 0.0, 0.0, 0.1,
+    0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1, 0.1, 0.1,
+    0.1, 0.1, 0.0, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.0, 0.0,
+    0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1,
+    0.0, 0.1, 0.1,
+]
+\end{lstlisting}
+
+
+
+\end{document}
