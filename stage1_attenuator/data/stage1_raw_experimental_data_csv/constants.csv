@@ -1,0 +1,5 @@
+quantity,value,unit,note
+R_load,102.0,ohm,resistor in circuit (a)
+R_meter,822400.0,ohm,measured multimeter input resistance (200 mV range)
+V_background,0.05,mV,"laser-off reading, +/-0.03 mV"
+sampling_interval,0.5,s,video read every 0.5 s; blank = unreadable frame

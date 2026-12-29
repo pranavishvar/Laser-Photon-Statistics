@@ -1,0 +1,6 @@
+dataset,setup,circuit,load_resistance_ohm,readings_total,readings_valid,mean_all_mV,std_all_mV,mean_first10s_mV,std_first10s_mV
+Data 1,"direct laser, circuit (a), 102 ohm in parallel with meter",a,101.99,122,122,3.6156,0.1885,3.85,0.0513
+Data 2,"through welding filter (shade 11), circuit (b), meter only",b,822400.0,130,130,3.9108,0.9265,4.255,0.0605
+Data 3,"card + pinhole, L = 3 cm, circuit (b), meter only",b,822400.0,124,120,0.3892,0.0577,0.42,0.0523
+Data 4,"card + pinhole, L = 5 cm, circuit (b), meter only",b,822400.0,116,112,0.2723,0.0713,0.265,0.0489
+Data 5,"card + pinhole, L = 7 cm, circuit (b), meter only",b,822400.0,123,122,0.0566,0.053,0.045,0.051
