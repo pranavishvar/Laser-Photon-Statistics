@@ -1,6 +1,6 @@
 # Photon Statistics of Laser Light with a Silicon Photomultiplier
 
-A low-cost, home-built experiment to count individual photons from a laser pointer and measure their statistics. Built by an undergraduate on a budget of about ₹10,000.
+A home-built experiment to count individual photons from a laser pointer and measure their statistics.
 
 **Author:** Pranavishvar Hariprakash (Engineering Physics)
 
@@ -25,7 +25,7 @@ The catch: a laser pointer emits about $10^{17}$ photons per second, but a singl
 
 | Stage | Goal | Status |
 |---|---|---|
-| **1. Attenuator** | Build a cheap optical attenuator with OD ≈ 12, then calculate and measure the attenuation of each level | ✅ Done |
+| **1. Attenuator** | Build an optical attenuator with OD ≈ 12, then calculate and measure the attenuation of each level | ✅ Done |
 | **2. Photon counting** | SiPM + bias + amplifier + comparator + Raspberry Pi Pico 2 counter + Raspberry Pi 5 analysis; measure count statistics and Mandel Q | 🔧 In progress |
 
 ```
