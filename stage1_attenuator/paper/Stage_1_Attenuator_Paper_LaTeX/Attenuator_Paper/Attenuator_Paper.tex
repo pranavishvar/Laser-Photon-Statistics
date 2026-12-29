@@ -1,0 +1,338 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[a4paper,top=2.0cm,bottom=2.2cm,left=1.8cm,right=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{txfonts}
+\usepackage[final]{microtype}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[labelfont=bf,labelsep=period,font=footnotesize,justification=justified,singlelinecheck=false]{caption}
+\usepackage{subcaption}
+\usepackage[siunitx,american]{circuitikz}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{stfloats}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\sisetup{separate-uncertainty=true,range-phrase={\text{ to }},range-units=single,per-mode=symbol}
+\captionsetup[figure]{name=FIG.}
+\captionsetup[table]{name=TABLE,labelformat=simple}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[sub]{font=footnotesize,labelfont=rm,labelformat=parens}
+
+% Physical-Review-like headings
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\bfseries\MakeUppercase}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\centering\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\paragraph}[runin]{\normalsize\itshape}{}{}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex}{0.7ex}
+\titlespacing*{\paragraph}{0pt}{0.6ex}{0.6em}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{}
+\fancyhead[R]{\footnotesize\itshape Photon statistics of laser light with a SiPM: Stage 1}
+\fancyfoot[C]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\thepage}}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\raggedbottom
+
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\begin{center}
+{\Large\bfseries Measuring the Photon Statistics of Laser Light with a Silicon Photomultiplier.\\[2pt]
+I.~Design and Characterization of a Twelve-Order-of-Magnitude Optical Attenuator\par}
+\vspace{0.8em}
+{\normalsize Pranavishvar Hariprakash\par}
+\vspace{0.2em}
+{\small\itshape Engineering Physics\par}
+\vspace{0.2em}
+{\small (Dated: December 2026)\par}
+\end{center}
+\vspace{0.3em}
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small
+Single-photon counting of a laser pointer with a silicon photomultiplier (SiPM) requires the beam to be attenuated from up to $\sim\!\num{3e17}$ to $\sim\!10^{5}$ photons per second, an optical density (OD) of about 12. We describe a low-cost three-stage attenuator, consisting of diffuse scattering from a white card observed through a pinhole at \SI{75.5}{cm}, a shade-11 welding filter and an ND8 filter, and characterize it before installing the SiPM. The transmission of each stage was calculated and then measured at \SI{532}{nm} with an unbiased phototransistor operated as a photodiode and a hand-held multimeter whose input resistance was calibrated to \SI{0.82 \pm 0.05}{M\ohm}. The welding filter has $\mathrm{OD} = 3.87\pm0.05$ (nominal 4.29), and the scattering stage, measured at \SIrange{3}{5}{cm} and extrapolated by the inverse-square law, has $\mathrm{OD} = 7.6\pm0.3$ (theoretical $6.96\pm0.15$). The full chain gives $\mathrm{OD} = 12.4\pm0.3$, in agreement with the theoretical $12.15\pm0.27$, confirming that the attenuator delivers a photon flux suitable for SiPM-based photon-counting statistics.
+\end{minipage}
+\end{center}
+\vspace{1.0em}
+\end{@twocolumnfalse}
+]
+
+%==================================================================
+\section{Introduction}
+%==================================================================
+The statistics of photon arrivals distinguish light sources that have the same mean intensity. Coherent laser light produces Poissonian photocount distributions, for which the variance equals the mean, while thermal or pseudo-thermal light produces super-Poissonian, bunched counts~\cite{Loudon2000,Fox2006}. The deviation from Poisson statistics is conveniently quantified by the Mandel parameter~\cite{Mandel1979}
+\begin{equation}
+  Q = \frac{\langle(\Delta n)^2\rangle - \langle n\rangle}{\langle n\rangle},
+  \label{eq:Q}
+\end{equation}
+with $Q=0$ for Poissonian light and $Q>0$ for bunched light. Laser light scattered by a moving diffuser provides a convenient pseudo-thermal source~\cite{Martienssen1964,Arecchi1965}, so that both regimes can be studied with a single laser.
+
+Silicon photomultipliers (SiPMs), arrays of avalanche photodiodes operated in Geiger mode, have made single-photon detection inexpensive and robust~\cite{Renker2009,Acerbi2019}. Their usable count rate, however, is limited to about \SI{e6}{s^{-1}}, and their dark-count rate at room temperature is of order \SI{e5}{s^{-1}}. A laser pointer labelled up to \SI{100}{mW} emits up to $\sim\!\num{3e17}$ photons per second, so the light must be attenuated by roughly twelve orders of magnitude, and the attenuation must be \emph{known} in order to predict and interpret the count rate.
+
+This work is the first stage of a project to measure the photon statistics of laser light with a home-built SiPM photon counter. Here we describe the design of a low-cost attenuator (Sec.~\ref{sec:design}), the method used to measure its transmission with a phototransistor and a multimeter (Sec.~\ref{sec:method}), and the results for each stage and for the full chain (Secs.~\ref{sec:results} and~\ref{sec:discussion}). The second stage, photon counting with the SiPM, is outlined in Sec.~\ref{sec:conclusion}.
+
+%==================================================================
+\section{Attenuator design and expected transmission}\label{sec:design}
+%==================================================================
+\subsection{Optical layout}
+The attenuator (Fig.~\ref{fig:setup}) consists of three stages in series. In stage~1 the laser (\SI{532}{nm}) enters a $20\times20\times\SI{20}{cm}$ matte-black box through a \SI{1}{cm} aperture and strikes a matte white card at normal incidence. A black tube of length \SI{60}{cm} and inner diameter \SI{4}{cm}, fitted with four baffles of \SI{2}{cm} aperture, views the illuminated spot at $\theta=\ang{45}$ from the card normal. A foil pinhole at its far end, a distance $L_0 = \SI{75.5}{cm}$ from the spot, selects a small solid angle. Stage~2 is a shade-11 welding filter and stage~3 an ND8 neutral-density filter, both mounted with the detector in a light-tight box behind the pinhole (Fig.~\ref{fig:photos}). For safety the beam is fully enclosed, alignment was performed with an incoherent torch, and the laser was operated only with the box closed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/paper_setup.pdf}
+\caption{Top view of the attenuator (not to scale). Stage~1 (green): the beam is scattered by a white card into the forward hemisphere with a Lambertian ($\cos\theta$) angular distribution; a tube with baffles views the spot at $\theta=\ang{45}$ and a pinhole at distance $L_0$ accepts a small solid angle. Stage~2 (orange): shade-11 welding filter. Stage~3 (blue): ND8 filter in front of the detector.}
+\label{fig:setup}
+\end{figure*}
+
+\subsection{Scattering stage}
+The card shows no visible glare under oblique illumination and was treated as a Lambertian reflector of reflectance $\rho$~\cite{Lambert1760,McCluney}, for which the radiant intensity scattered at angle $\theta$ from a beam of power $P$ is $J(\theta)=(\rho P/\pi)\cos\theta$. The normalization is $\pi$ rather than the $2\pi$ solid angle of the hemisphere because the intensity is weighted by $\cos\theta$: $\int\cos\theta\,d\Omega = 2\pi\cdot\tfrac12 = \pi$ over the hemisphere, so that the total scattered power is $\rho P$. Spreading the light evenly over the hemisphere ($J=\rho P/2\pi$) would instead raise the calculated OD by $\log_{10}\sqrt2 = 0.15$. Real white surfaces deviate from the cosine law mainly towards the specular direction and at large incidence angles~\cite{Bhandari2011}; at normal incidence any specular component returns towards the laser, away from the tube at \ang{45}. A pinhole of area $a$ at distance $L$ subtends a solid angle $a/L^2$, so the transmitted fraction is
+\begin{equation}
+  f(L) = \frac{\rho\cos\theta\,a}{\pi L^2}.
+  \label{eq:lambert}
+\end{equation}
+The pinhole, intended to be \SI{1}{mm} in diameter, was found from calibrated photographs to be oval, approximately $0.5\times\SI{0.9}{mm}$, giving $a = \SI{0.35 \pm 0.11}{mm^2}$. With $\rho=0.8\pm0.1$, $\theta=\ang{45}\pm\ang{5}$ and $L_0 = \SI{75.5 \pm 1.0}{cm}$, Eq.~\eqref{eq:lambert} gives $f_1 = \num{1.11e-7}$, i.e.
+\begin{equation}
+  \mathrm{OD}_1^\text{th} = -\log_{10} f_1 = 6.96 \pm 0.15 .
+\end{equation}
+The uncertainty budget is given in Table~\ref{tab:budget}; it is dominated by the pinhole area. For the designed \SI{1}{mm} pinhole the value would be 6.61.
+
+\begin{table}[b]
+\caption{Uncertainty budget of the theoretical scattering-stage OD, using $\delta\mathrm{OD} = (\ln 10)^{-1}\,\delta f/f$.}
+\label{tab:budget}
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Parameter & $\delta f/f$ & $\delta\mathrm{OD}$ \\
+\midrule
+$\rho = 0.8\pm0.1$ & 0.125 & 0.054 \\
+$\theta = \ang{45}\pm\ang{5}$ & 0.087 & 0.038 \\
+$L_0 = \SI{75.5 \pm 1.0}{cm}$ & 0.026 & 0.011 \\
+Pinhole area ($\pm30\%$) & 0.30 & 0.130 \\
+\midrule
+Total (quadrature) & & 0.147 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Absorptive filters}
+The shade number $S$ of a welding filter is defined through its luminous transmittance $\tau_v$ as $S = 1 + \tfrac{7}{3}\log_{10}(1/\tau_v)$, a relation introduced by Coblentz and Stair~\cite{Coblentz1938} and adopted in the current standards~\cite{EN169,ANSIZ87}, so that
+\begin{equation}
+  \mathrm{OD}_2^\text{th} = \tfrac{3}{7}(S-1) = 4.29 \pm 0.2 \quad (S=11),
+\end{equation}
+where the uncertainty reflects the shade tolerance. Since $\tau_v$ is weighted by the photopic response, the transmission at \SI{532}{nm} may differ from this value. For the ND8 filter we use the standard value $\mathrm{OD}_3 = \log_{10}8 = 0.90\pm0.1$ in both the theoretical and experimental totals; this stage was not measured separately.
+
+\subsection{Total attenuation and photon budget}
+The optical densities add, giving $\mathrm{OD}_\text{tot}^\text{th} = 12.15\pm0.27$, i.e.\ $T = \num{7.1e-13}$. With photon energy $E_\gamma = hc/\lambda = \SI{3.73e-19}{J}$, the labelled maximum power $P_\text{max}=\SI{100}{mW}$ corresponds to $\Phi_0 = P_\text{max}/E_\gamma = \SI{2.68e17}{s^{-1}}$, so at most $\Phi_0 T \approx \SI{1.9e5}{s^{-1}}$ photons reach the detector (Table~\ref{tab:cascade}). Because the actual laser power is unknown and likely lower, these rates are upper limits.
+
+%==================================================================
+\section{Measurement method}\label{sec:method}
+%==================================================================
+\subsection{Detector and read-out}
+The detector was an L14G3 hermetic silicon phototransistor~\cite{L14G3} used as a photodiode: only the base--collector junction was connected, without bias (photovoltaic mode). The photocurrent $I_\text{ph}$ develops a voltage $V = I_\text{ph}R$ across the load, read on the \SI{200}{mV} DC range of a hand-held multimeter (resolution \SI{0.1}{mV}). The response is linear provided the junction's shunt resistance greatly exceeds $R$, i.e.\ $V \ll nk_BT/e$; all voltages analysed were below \SI{5}{mV}.
+
+Two configurations were used (Fig.~\ref{fig:circuit}). For the unattenuated beam a $R_L=\SI{102}{\ohm}$ load was connected in parallel with the photodiode and the meter [Fig.~\ref{fig:circuit}(a)]; the meter's input resistance $R_m$ in parallel changes the effective load to $R_\text{eff}=\SI{101.99}{\ohm}$, a negligible 0.01\% correction. For attenuated light the meter alone served as the load [Fig.~\ref{fig:circuit}(b)], so that $R_m$ enters the result directly.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.40\columnwidth}\centering
+\begin{circuitikz}[scale=0.62,transform shape]
+  \draw (0,0) to[pD,invert] (0,2.4) -- (1.8,2.4) to[R] (1.8,0) -- (0,0);
+  \draw (1.8,2.4) -- (3.4,2.4) to[voltmeter] (3.4,0) -- (1.8,0);
+  \node[left] at (-0.5,1.2) {PD};
+  \node[right] at (2.15,1.2) {$R_L$};
+  \node[right] at (3.85,1.2) {$R_m$};
+\end{circuitikz}
+\caption{}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.24\columnwidth}\centering
+\begin{circuitikz}[scale=0.62,transform shape]
+  \draw (0,0) to[pD,invert] (0,2.4) -- (1.7,2.4) to[voltmeter] (1.7,0) -- (0,0);
+  \node[right] at (2.15,1.2) {$R_m$};
+\end{circuitikz}
+\caption{}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\columnwidth}\centering
+\begin{circuitikz}[scale=0.62,transform shape]
+  \draw (0,0) to[battery1] (0,2.4) to[R] (2.3,2.4) to[voltmeter] (2.3,0) -- (0,0);
+  \node[above] at (1.15,2.75) {$R_s$};
+  \node[right] at (2.75,1.2) {$V_1$};
+\end{circuitikz}
+\caption{}
+\end{subfigure}
+\caption{Read-out circuits. (a)~Bright light: photodiode (PD), $R_L=\SI{102}{\ohm}$ and meter in parallel. (b)~Weak light: meter input resistance $R_m$ as the only load. (c)~Calibration of $R_m$ with a \SI{1.5}{V} cell and $R_s = \SI{9.6}{k\ohm}$.}
+\label{fig:circuit}
+\end{figure}
+
+\subsection{Calibration of the meter input resistance}
+With the circuit of Fig.~\ref{fig:circuit}(c), the meter reads $V_0 = \SI{1.560}{V}$ directly across the cell and $V_1 = \SI{1.542}{V}$ through $R_s$. The divider relation gives
+\begin{equation}
+  R_m = R_s\frac{V_1}{V_0-V_1} = \SI{0.82 \pm 0.05}{M\ohm},
+\end{equation}
+where the uncertainty arises from the $\pm\SI{1}{mV}$ resolution of $V_0-V_1$. This is an order of magnitude below the \SI{10}{M\ohm} commonly assumed; using the latter would bias every weak-light OD by $+1.09$.
+
+\subsection{Data acquisition and analysis}
+Because the display fluctuates by $\pm\SI{0.1}{mV}$ and the laser output drifts by $\sim$10\% per minute, each measurement was recorded on video for about \SI{60}{s} and the display read every \SI{0.5}{s} (116--130 readings per data set). As the meter updates only two to three times per second, the standard error of the mean was computed with an effective sample size $N/2$. Reference and attenuated measurements were compared over the same \SI{10}{s} window after switch-on. A laser-off background of $V_\text{bg} = \SI{0.05 \pm 0.03}{mV}$ was subtracted from all readings in configuration~(b). The data sets are summarized in Table~\ref{tab:data}; the complete readings and the analysis notebook are available as supplementary material.
+
+\begin{table}[t]
+\caption{Data sets. All readings on the \SI{200}{mV} range at \SI{0.5}{s} intervals; $\bar V$ is the mean over the analysed window.}
+\label{tab:data}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccc}
+\toprule
+Set & Configuration & $N$ & Window & $\bar V$ (mV) \\
+\midrule
+1 & reference beam, $R_L$ & 122 & first 10 s & $3.850\pm0.016$ \\
+2 & welding filter, $R_m$ & 130 & first 10 s & $4.255\pm0.019$ \\
+3 & card + pinhole, \SI{3}{cm}, $R_m$ & 120 & full & $0.389\pm0.005$ \\
+4 & card + pinhole, \SI{5}{cm}, $R_m$ & 112 & full & $0.272\pm0.007$ \\
+5 & card + pinhole, \SI{7}{cm}, $R_m$ & 122 & full & $0.057\pm0.006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{2.46cm}\centering\includegraphics[height=2.6cm]{figs/setup_level1_attenuation.jpg}\caption{}\end{subfigure}
+\hfill
+\begin{subfigure}[b]{1.47cm}\centering\includegraphics[height=2.6cm]{figs/setup_OD_box_tube.jpg}\caption{}\end{subfigure}
+\hfill
+\begin{subfigure}[b]{5.60cm}\centering\includegraphics[height=2.6cm]{figs/phototransistor_side.jpg}\caption{}\end{subfigure}
+\hfill
+\begin{subfigure}[b]{5.97cm}\centering\includegraphics[height=2.6cm]{figs/circuit_without_welding_lens.jpg}\caption{}\end{subfigure}
+\hfill
+\begin{subfigure}[b]{1.47cm}\centering\includegraphics[height=2.6cm]{figs/pinhole_horizontal.jpg}\caption{}\end{subfigure}
+\caption{Apparatus. (a)~Source box with tube and read-out. (b)~Photodiode with pinhole on its stand inside the source box, used for the short-distance scattering measurements. (c)~L14G3 phototransistor, with only base and collector connected. (d)~Read-out circuit (a) on a breadboard. (e)~Pinhole measured against a millimetre scale.}
+\label{fig:photos}
+\end{figure*}
+
+%==================================================================
+\section{Results}\label{sec:results}
+%==================================================================
+\subsection{Reference beam}
+With the photodiode in the direct beam at the position of the card and load $R_L$ (Fig.~\ref{fig:timeseries}, top), the first \SI{10}{s} give $\bar V_A = \SI{3.850 \pm 0.016}{mV}$, hence $I_A = \bar V_A/R_\text{eff} = \SI{37.75}{\micro A}$. This current defines unit transmission for all subsequent measurements. Over the full \SI{61}{s} record the signal drifts down by $\approx$10\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/user_timeseries.png}
+\caption{Meter readings at \SI{0.5}{s} intervals for the reference beam (data set 1, top) and the beam through the welding filter (data set 2, bottom). The shaded region is the \SI{10}{s} window used to compute the transmission.}
+\label{fig:timeseries}
+\end{figure}
+
+\subsection{Welding filter}
+With the filter inserted and the meter as the load (Fig.~\ref{fig:timeseries}, bottom), the net signal is $\bar V_C - V_\text{bg} = \SI{4.205}{mV}$, i.e.\ $I_C = \SI{5.11}{nA}$. The transmission is $T_2 = I_C/I_A = \num{1.354e-4}$, and
+\begin{equation}
+  \mathrm{OD}_2^\text{exp} = 3.87 \pm 0.05 .
+\end{equation}
+The uncertainty combines $R_m$ (0.024), step changes appearing later in the record, attributed to external disturbances ($\pm10\%$, 0.040), laser drift between the two records ($\pm5\%$, 0.020) and statistics ($<0.01$).
+
+\subsection{Scattering stage}
+At $L_0$ the expected photocurrent, $I_A f_1 \approx \SI{4}{pA}$, corresponds to \SI{3}{\micro V}, below the meter's noise floor of $\sim\!\SI{0.05}{mV}$. The same pinhole was therefore mounted directly on the photodiode, which was placed at the height of the spot along the \ang{45} line at $L = 3$, 5 and \SI{7}{cm} [Fig.~\ref{fig:photos}(b)]. The measured fractions $f(L) = (\bar V_L - V_\text{bg})/(R_m I_A)$ are $\num{1.09e-5}$ and $\num{7.16e-6}$ at 3 and \SI{5}{cm}, a factor of 0.16 and 0.28 of the model prediction (Fig.~\ref{fig:scatter}); at \SI{7}{cm} the signal is consistent with zero, giving the upper limit $f < \num{1.6e-6}$. Scaling each point to $L_0$ with $f(L_0) = f(L)\,(L/L_0)^2$ yields OD values of 7.76 and 7.50, whose mean is
+\begin{equation}
+  \mathrm{OD}_1^\text{exp} = 7.6 \pm 0.3 ,
+\end{equation}
+where the uncertainty includes the spread of the two estimates (0.13), meter resolution and background (0.15), distance ($\pm\SI{3}{mm}$, 0.08), laser drift between data sets (0.11) and $R_m$ (0.02). The 3- and \SI{5}{cm} points alone imply a power-law slope of $-0.8$ rather than $-2$, which would predict \SI{0.17}{mV} at \SI{7}{cm}, in contradiction with the measurement; the data are therefore not described by a single power law, which we attribute to the detector (Sec.~\ref{sec:discussion}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/user_scatter.png}
+\caption{Transmitted fraction of the scattering stage versus distance from the spot. Solid line: Lambertian model, Eq.~\eqref{eq:lambert}, for $a = \SI{0.35}{mm^2}$. Points: data sets 3 and 4; dashed lines: $1/L^2$ extrapolation to $L_0$. The \SI{7}{cm} reading (data set 5) is consistent with zero and is not plotted.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{Full chain}
+Table~\ref{tab:summary} compares theoretical and experimental optical densities. The experimental total, $\mathrm{OD}_\text{tot}^\text{exp} = 12.4\pm0.3$, agrees with the theoretical $12.15\pm0.27$ to within $0.6\sigma$. The corresponding photon fluxes after each stage are listed in Table~\ref{tab:cascade}.
+
+\begin{table}[t]
+\caption{Theoretical and experimental optical densities. The standard value is used for the ND8 filter.}
+\label{tab:summary}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Stage & $\mathrm{OD}^\text{th}$ & $\mathrm{OD}^\text{exp}$ & Difference \\
+\midrule
+1: card, tube, pinhole & $6.96\pm0.15$ & $7.6\pm0.3$ & $+0.66\pm0.34$ \\
+2: welding filter & $4.29\pm0.2$ & $3.87\pm0.05$ & $-0.42\pm0.21$ \\
+3: ND8 & $0.90\pm0.1$ & 0.90 (std.) & --- \\
+\midrule
+Full chain & $12.15\pm0.27$ & $12.4\pm0.3$ & $+0.24\pm0.42$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Photon flux after each stage for the labelled maximum laser power of \SI{100}{mW} (upper limits).}
+\label{tab:cascade}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Theoretical} & \multicolumn{2}{c}{Experimental} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+After & $T_k$ & $\Phi$ (s$^{-1}$) & $T_k$ & $\Phi$ (s$^{-1}$) \\
+\midrule
+Laser & --- & \num{2.68e17} & --- & \num{2.68e17} \\
+Stage 1 & \num{1.11e-7} & \num{2.96e10} & \num{2.34e-8} & \num{6.3e9} \\
+Stage 2 & \num{5.18e-5} & \num{1.53e6} & \num{1.35e-4} & \num{8.5e5} \\
+Stage 3 & \num{0.125} & \num{1.9e5} & \num{0.125} & \num{1.1e5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==================================================================
+\section{Discussion}\label{sec:discussion}
+%==================================================================
+The experimental values of the two measured stages deviate from theory in opposite directions, and the deviations partly cancel in the total.
+
+\paragraph{Welding filter} The experimental OD is 0.42 below the nominal shade value, i.e.\ the filter transmits $\sim$2.6 times more at \SI{532}{nm} than its luminous rating implies. This is plausible, since $\tau_v$ is a photopic average and the filter's spectral transmission near the peak of the eye response need not equal it. A residual systematic effect is near-infrared leakage from the diode-pumped laser (\SI{808}{nm} and \SI{1064}{nm}): such light would contribute to the reference current but be absorbed by the welding filter, biasing the measured OD upward, so that the true green-light value may be slightly lower.
+
+\paragraph{Scattering stage} The short-distance signals are 3--6 times below the Lambertian prediction and do not scale as $1/L^2$. The most likely cause is the integral lens of the phototransistor. Equation~\eqref{eq:lambert} assumes that all light transmitted by the pinhole reaches the detector, whereas the lens forms a defocused image of the bright spot that overfills the small die, with a collection efficiency that depends on distance and alignment. The extrapolated value should therefore be regarded as an upper limit on $\mathrm{OD}_1$. A SiPM has a flat, lens-free active area that intercepts all of the transmitted light, so Eq.~\eqref{eq:lambert} is expected to describe it more closely. The pinhole area is also the largest single uncertainty of the model: the realized opening is only 45\% of the design value, which raises the theoretical OD by 0.35.
+
+\paragraph{Limitations} The absolute laser power is unknown and drifts by $\sim$10\% per minute; the \SI{0.1}{mV} meter resolution limits the weakest signals; and the card reflectance and the ND8 transmission were not measured.
+
+\paragraph{Implications for photon counting} The expected flux of $\sim\!10^{5}\,\mathrm{s^{-1}}$ is comparable to the SiPM dark-count rate, so the dark rate will be measured and subtracted, and the ND filters will be used to tune the signal. The total rate will be kept well below \SI{e6}{s^{-1}} to avoid dead-time losses, which would otherwise produce a spurious sub-Poissonian signature ($Q<0$).
+
+%==================================================================
+\section{Conclusion and outlook}\label{sec:conclusion}
+%==================================================================
+We have built and characterized a low-cost attenuator that reduces the output of a \SI{532}{nm} laser pointer by twelve orders of magnitude. The transmission of each stage was calculated and measured with an unbiased phototransistor and a calibrated hand-held multimeter; calibrating the meter's input resistance and averaging video-recorded readings proved essential. The experimental full-chain optical density, $12.4\pm0.3$, agrees with the theoretical value of $12.15\pm0.27$.
+
+In the second stage of the project the phototransistor will be replaced by a SiPM (Broadcom AFBR-S4N22P014M~\cite{AFBR}) biased at $\approx\SI{37}{V}$ from a boost converter with RC filtering. Pulses will be amplified by a two-stage operational amplifier, discriminated by a fast comparator and counted in fixed time windows by a Raspberry Pi Pico~2 microcontroller, with analysis on a Raspberry Pi~5. Planned measurements include the dark-count rate, the linearity of the count rate under added ND filters, which provides an independent test of the attenuation reported here, and the photocount statistics of the laser ($Q\approx0$) and of pseudo-thermal light produced by a rotating ground-glass diffuser ($Q>0$). Both expected results also admit a semiclassical description, so the experiment will demonstrate photon-counting statistics rather than non-classical light.
+
+\paragraph{Data availability} The raw meter readings of all five data sets, the analysis notebook reproducing every number in this paper, and the figure scripts are provided as supplementary material.
+
+\begin{thebibliography}{10}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{Loudon2000} R.~Loudon, \emph{The Quantum Theory of Light}, 3rd ed. (Oxford University Press, Oxford, 2000).
+\bibitem{Fox2006} M.~Fox, \emph{Quantum Optics: An Introduction} (Oxford University Press, Oxford, 2006).
+\bibitem{Mandel1979} L.~Mandel, ``Sub-Poissonian photon statistics in resonance fluorescence,'' Opt.\ Lett.\ \textbf{4}, 205 (1979).
+\bibitem{Martienssen1964} W.~Martienssen and E.~Spiller, ``Coherence and fluctuations in light beams,'' Am.\ J.\ Phys.\ \textbf{32}, 919 (1964).
+\bibitem{Arecchi1965} F.~T.~Arecchi, ``Measurement of the statistical distribution of Gaussian and laser sources,'' Phys.\ Rev.\ Lett.\ \textbf{15}, 912 (1965).
+\bibitem{Renker2009} D.~Renker and E.~Lorenz, ``Advances in solid state photon detectors,'' J.\ Instrum.\ \textbf{4}, P04004 (2009).
+\bibitem{Acerbi2019} F.~Acerbi and S.~Gundacker, ``Understanding and simulating SiPMs,'' Nucl.\ Instrum.\ Methods Phys.\ Res.\ A \textbf{926}, 16 (2019).
+\bibitem{Lambert1760} J.~H.~Lambert, \emph{Photometria, sive de mensura et gradibus luminis, colorum et umbrae} (Eberhard Klett, Augsburg, 1760).
+\bibitem{McCluney} W.~R.~McCluney, \emph{Introduction to Radiometry and Photometry} (Artech House, Boston, 1994).
+\bibitem{Bhandari2011} A.~Bhandari \emph{et al.}, Appl.\ Opt.\ \textbf{50}, 2431 (2011).
+\bibitem{Coblentz1938} W.~W.~Coblentz and R.~Stair, NBS Circular C421, p.~19 (1938); J.\ Opt.\ Soc.\ Am.\ \textbf{20}, 624 (1930).
+\bibitem{EN169} EN 169:2002, \emph{Personal eye-protection: filters for welding} (CEN, Brussels, 2002).
+\bibitem{ANSIZ87} ANSI/ISEA Z87.1, \emph{Occupational and Educational Personal Eye and Face Protection Devices}.
+\bibitem{L14G3} L14G3 silicon phototransistor datasheet.
+\bibitem{AFBR} Broadcom AFBR-S4N22P014M SiPM datasheet.
+\end{thebibliography}
+
+\end{document}
